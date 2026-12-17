@@ -123,4 +123,5 @@ button,input,textarea{font:inherit;color:inherit}
 /* cookie question: a small card in the corner, both answers the same size */
 .cookies{position:fixed;left:18px;bottom:18px;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(400px,calc(100vw - 36px));padding:20px;background:#fff;color:var(--ink);border-radius:26px 26px 26px 5px;box-shadow:0 14px 40px rgba(43,15,58,.28)}.cookies[hidden]{display:none}.cookies p{grid-column:1/-1;margin:0;font-size:16px;line-height:1.45}.cookies .btn{min-height:46px;padding:8px 14px;font-size:17px}
 .cookie-choices{padding:4px 0;border:0;background:none;color:#d9cce0;font:inherit;cursor:pointer}.cookie-choices:hover{color:#fff;text-decoration:underline}
-@media(max-width:560px){.cookies{left:12px;bottom:12px;width:calc(100vw - 24px);padding:16px}body:has(.cookies:not([hidden])) .cue{translate:0 -168px}}   /* the scroll hint stays readable above the card */
+@media(max-width:560px){.cookies{left:12px;bottom:12px;width:calc(100vw - 24px);padding:16px}}
+@media(max-width:1439px){body:has(.cookies:not([hidden])) .cue{translate:0 -168px}}   /* the scroll hint stays readable above the card */
