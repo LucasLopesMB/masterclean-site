@@ -1,12 +1,12 @@
 // Made by tools/build_site.py from services.js. Change that file, or tools/lang.py.
 // The picture beside the list changes to the service you are reading and gets wiped clean.
 (() => {
-  const w = document.querySelector('.side>.wipe'), [clean, dirty] = w.querySelectorAll('img'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let cur = '', want = 'regular';
+  const w = document.querySelector('.side>.wipe'), [clean, dirty] = w.querySelectorAll('img'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let cur = '', want = 'kidsroom';
   async function show(pic) {
     want = pic; if (pic === cur || !w.offsetWidth) return; cur = pic;                // narrow screens show a picture inside each service instead
     const a = new Image(), b = new Image(); a.src = `img/work-${pic}-after.webp`; b.src = `img/work-${pic}-before.webp`;
     await Promise.all([a.decode(), b.decode()]).catch(() => {}); if (pic !== cur) return;
-    clean.src = a.src; dirty.src = b.src;
+    clean.src = a.src; dirty.src = b.src; w.querySelector('span').hidden = !document.querySelector(`[data-pic=${pic}] .wipe span`);   // real photos carry no "illustration" tag
     w.style.transition = 'none'; w.style.setProperty('--x', calm ? '50%' : '0%'); w.offsetWidth; w.style.transition = '';
     if (!calm) setTimeout(() => pic === cur && w.style.setProperty('--x', '108%'), 350);   // past the edge, so the blade leaves the picture
   }
